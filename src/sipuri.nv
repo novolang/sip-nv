@@ -163,8 +163,8 @@ fn scheme_ok(s: Str) -> Bool
         return false
     for i in 0..n
         let b = str.byte_at_or(s, i, 0)
-        let letter = b >= 65 and b <= 90 or b >= 97 and b <= 122
-        let other = b >= 48 and b <= 57 or b == 43 or b == 45 or b == 46
+        let letter = ascii.is_alpha(b)
+        let other = ascii.is_digit(b) or b == 43 or b == 45 or b == 46
         if not (letter or i > 0 and other)
             return false
     true

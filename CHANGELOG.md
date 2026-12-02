@@ -5,6 +5,13 @@ All notable changes to sip-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-12-02
+
+### Changed
+
+- `sipauth.hex8` and the `nc` reader of `sipauth.parse_credentials` use `ascii.hex_digit` and `ascii.hex_value` in place of a digit string and an if chain, and the byte classes of `sipstr.is_token` and of the scheme test of `sipuri` are `ascii.is_alnum`, `ascii.is_alpha` and `ascii.is_digit`: 14 lines removed, 5 added.  No signature or answer changed.
+- The package needs novo-lang 0.26.10 or later.
+
 ## 0.1.1 — 2026-11-29
 
 The percent-decoder of `sipstr` calls `ascii.hex_value` in place of its private `hex_value`, 9 lines.  No signature and no answer changed.  The package needs novo-lang 0.26.3 or later, the release that carries the `ascii` calls.
